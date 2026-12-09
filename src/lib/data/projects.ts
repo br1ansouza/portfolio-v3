@@ -1,10 +1,10 @@
 import trackrideVideo from '../videos/trackride.webm';
-import chromixVideo from '../videos/chromix.webm';
+import farolVideo from '../videos/farol.webm';
 import pistacertaVideo from '../videos/pistacerta.webm';
 import listavivaVideo from '../videos/listaviva.webm';
 import trackride from '../images/projects/trackride.png';
 import pistacerta from '../images/projects/pistacerta.png';
-import chromix from '../images/projects/chromix.png';
+import farol from '../images/projects/farol.png';
 import listaviva from '../images/projects/listaviva.png';
 import type { Project } from '../types';
 
@@ -30,39 +30,6 @@ export const projects: Project[] = [
     video: trackrideVideo,
   },
   {
-    slug: 'pistacerta',
-    title: { en: 'PistaCerta', pt: 'PistaCerta' },
-    description: {
-      en: 'Car guessing game built around Brazilian motoring culture. Twelve clues are revealed one at a time, from year and price up to the engine code, and the catalogue is curated rather than scraped: every spec is checked against a named source.',
-      pt: 'Jogo de adivinhação de carros da cultura automotiva brasileira. Doze pistas reveladas uma a uma, do ano e preço até o código do motor, com catálogo curado à mão: cada spec conferida contra uma fonte registrada.',
-    },
-    technologies: [
-      'React 19',
-      'TypeScript 7',
-      'Rsbuild',
-      'Tailwind 4',
-      'Cloudflare Workers',
-      'Bun',
-    ],
-    githubUrl: 'https://github.com/br1ansouza/pistacerta-game',
-    featured: true,
-    image: pistacerta,
-    video: pistacertaVideo,
-  },
-  {
-    slug: 'chromix',
-    title: { en: 'Chromix', pt: 'Chromix' },
-    description: {
-      en: 'Ball Sort puzzle for Android with endless levels generated on the spot. A solver walks the board before handing the level over, so no impossible layout ever reaches the player.',
-      pt: 'Puzzle Ball Sort para Android com fases infinitas geradas na hora. Um solver percorre o tabuleiro antes de entregar a fase, garantindo que nenhuma configuração impossível chegue no jogador.',
-    },
-    technologies: ['Kotlin', 'Jetpack Compose', 'MVVM', 'DataStore'],
-    githubUrl: 'https://github.com/br1ansouza/Chromix',
-    featured: true,
-    image: chromix,
-    video: chromixVideo,
-  },
-  {
     slug: 'listaviva',
     title: { en: 'ListaViva', pt: 'ListaViva' },
     description: {
@@ -81,6 +48,46 @@ export const projects: Project[] = [
     featured: true,
     image: listaviva,
     video: listavivaVideo,
+  },
+  {
+    slug: 'farol',
+    title: { en: 'Farol', pt: 'Farol' },
+    description: {
+      en: 'Android app that shows on a map where each device of a small group is. Places, trips by car or on foot detected without anyone pressing start, and short messages that arrive in seconds. Built to use very little battery, with no ads and no sign-up.',
+      pt: 'App Android que mostra num mapa onde está cada aparelho de um grupo pequeno. Lugares, percursos de carro ou a pé detectados sem ninguém apertar iniciar e recados curtos que chegam em segundos. Feito pra gastar pouca bateria, sem anúncio e sem cadastro.',
+    },
+    technologies: [
+      'Elixir',
+      'Phoenix',
+      'PostGIS',
+      'Kotlin',
+      'React 19',
+      'Capacitor',
+    ],
+    githubUrl: 'https://github.com/br1ansouza/farol',
+    featured: true,
+    image: farol,
+    video: farolVideo,
+  },
+  {
+    slug: 'pistacerta',
+    title: { en: 'PistaCerta', pt: 'PistaCerta' },
+    description: {
+      en: 'Car guessing game built around Brazilian motoring culture. Twelve clues are revealed one at a time, from year and price up to the engine code, and the catalogue is curated rather than scraped: every spec is checked against a named source.',
+      pt: 'Jogo de adivinhação de carros da cultura automotiva brasileira. Doze pistas reveladas uma a uma, do ano e preço até o código do motor, com catálogo curado à mão: cada spec conferida contra uma fonte registrada.',
+    },
+    technologies: [
+      'React 19',
+      'TypeScript 7',
+      'Rsbuild',
+      'Tailwind 4',
+      'Cloudflare Workers',
+      'Bun',
+    ],
+    githubUrl: 'https://github.com/br1ansouza/pistacerta-game',
+    featured: true,
+    image: pistacerta,
+    video: pistacertaVideo,
   },
   {
     slug: 'api-gestao',
