@@ -78,6 +78,26 @@
     }
   }
 
+  @media (min-width: 1200px) {
+    .section-heading {
+      margin-inline: calc(50% - 50vw + var(--edge));
+      gap: 1.5rem;
+    }
+
+    .section-heading__title {
+      font-size: clamp(1.25rem, 1.55vw, 1.75rem);
+    }
+
+    .section-heading__index,
+    .section-heading__meta {
+      font-size: 0.65rem;
+    }
+
+    .section-heading__meta {
+      color: var(--color-surface-400);
+    }
+  }
+
   @media (max-width: 639px) {
     .section-heading {
       margin-bottom: 2.5rem;

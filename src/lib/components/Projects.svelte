@@ -4,7 +4,9 @@
   import { ui } from '../data/ui';
   import { t } from '../stores/language.svelte';
   import { pixelReveal } from '../actions/pixelReveal';
+  import SectionSky from './SectionSky.svelte';
   import SectionHeading from './SectionHeading.svelte';
+  import ProjectGlyph from './ProjectGlyph.svelte';
   import ProjectPreview from './ProjectPreview.svelte';
 
   let activeIndex = $state(0);
@@ -22,6 +24,7 @@
 </script>
 
 <section id="projetos" class="section-frame" data-section="02">
+  <SectionSky scene="stars" />
   <div class="projects-shell">
     <SectionHeading index="02" title={t(ui.projectsTitle)} meta={t(ui.projectsMeta)} />
 
@@ -36,6 +39,9 @@
               onpointerenter={() => (activeIndex = index)}
               onfocus={() => (activeIndex = index)}
             >
+              <span class="project-glyph" aria-hidden="true">
+                <ProjectGlyph slug={project.slug} />
+              </span>
               <span class="project-index" aria-hidden="true">
                 {String(index + 1).padStart(2, '0')}
               </span>
@@ -45,7 +51,7 @@
                 <span class="project-description">{t(project.description)}</span>
                 <span class="project-tech">{project.technologies.join('  ')}</span>
 
-                {#if compact && index < 3}
+                {#if compact && (project.video || project.image)}
                   <ProjectPreview
                     image={project.image}
                     video={project.video}
@@ -208,6 +214,64 @@
 
   .projects-more a:hover {
     text-decoration: underline;
+  }
+
+  .project-glyph {
+    display: none;
+  }
+
+  @media (min-width: 1360px) {
+    .projects-shell {
+      --spread: min(9vw, (50vw - 34.5rem - var(--edge)) * 0.55);
+    }
+
+    .project-glyph {
+      position: absolute;
+      inset: 0 100% 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      padding-right: 1.5rem;
+      width: max(4.5rem, 50vw - 34.5rem - var(--edge));
+      color: var(--color-surface-600);
+      transition: color 240ms steps(4);
+    }
+
+    .project-glyph::after {
+      content: '';
+      flex: 1;
+      height: 2px;
+      background: repeating-linear-gradient(90deg, currentColor 0 2px, transparent 2px 8px);
+      opacity: .55;
+      transform-origin: left;
+      transform: scaleX(.3);
+      transition: transform 500ms cubic-bezier(.22, 1, .36, 1);
+    }
+
+    .project-active .project-glyph {
+      color: var(--color-primary-500);
+    }
+
+    .project-active .project-glyph :global(svg) {
+      translate: .5rem;
+    }
+
+    .project-active .project-glyph::after {
+      transform: scaleX(1);
+    }
+
+    .projects-stage {
+      width: calc(100% + var(--spread) * .45);
+      margin-left: calc(var(--spread) * .55);
+    }
+
+    .projects-stage :global(.visual) {
+      width: 100%;
+    }
+
+    .projects-stage :global(.visual__screen) {
+      height: min(65svh, 29rem + var(--spread) * .65);
+    }
   }
 
   @media (max-width: 767px) {

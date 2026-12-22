@@ -73,48 +73,65 @@ float stars(vec2 p, float cellSize, float depth) {
   return (.16 + seed * seed) * twinkle * depth / (1. + .38 * length(d));
 }
 
-float clouds(vec3 n) {
-  float longitude = atan(n.x, n.z);
-  vec2 p = vec2(longitude - .076 * uTime - uScroll * 1.8, n.y * 3.);
-  p.y += .12 * noise(p * 3.) + .04 * noise(p * 9.);
-  float belts = noise(p * vec2(1.5, 4.));
-  float streaks = noise(p * vec2(4., 22.));
-  return (belts - .5) * .6 + (streaks - .5) * .4 + .08 * sin(p.y * 40.);
+float volumeNoise(vec3 p) {
+  vec2 offset = vec2(37., 17.);
+  vec2 slice = p.xy + floor(p.z) * offset;
+  return mix(noise(slice), noise(slice + offset), smoothstep(0., 1., fract(p.z)));
+}
+
+float clouds(vec3 surface) {
+  vec3 storm = (surface - vec3(0., .42, .9075)) / vec3(.24, .103, .24);
+  float eye = length(storm);
+  float swirl = exp(-.86 * eye * eye);
+  surface.y += .092 * swirl * (storm.x * 2. - storm.y);
+  float flow = volumeNoise(surface * vec3(3.7, 7., 3.7));
+  float eddies = volumeNoise(surface * vec3(10., 19., 10.));
+  surface.y += .083 * (flow - .5) + .028 * (eddies - .5);
+  float belts = volumeNoise(surface * vec3(2.8, 13., 2.8));
+  float streaks = volumeNoise(surface * vec3(7., 48., 7.));
+  float bands = .86 * (belts - .5) + .34 * (streaks - .5) + .11 * sin(surface.y * 62.);
+  return bands - .68 * swirl * cos(eye * 4.8 + eddies * .6);
 }
 
 float planet(vec2 p, float sky) {
-  float angle = .34 + .045 * sin(uTime * .38) + uPointer.x * .12
+  float angle = .34 + .012 * sin(uTime * .28) + uPointer.x * .12
     + .105 * uHover + .55 * uScroll - .65 * uEntrance - .22 * uPulse;
   p = rotate(-angle) * p;
-  float tilt = .29 + .05 * cos(uTime * .3) + uPointer.y * .13
+  float tilt = .29 + .018 * cos(uTime * .24) + uPointer.y * .13
     + .076 * uHover + uPulse * .14 + .32 * uEntrance;
   tilt = clamp(tilt, .12, .92);
+  float axis = sqrt(1. - tilt * tilt);
+  float spin = .27 * uTime + 1.8 * uScroll - .84;
   float r = length(p);
-  float ring = length(vec2(p.x, p.y / tilt));
-  vec3 light = normalize(vec3(-.48, .84, .24));
+  vec2 orbit = vec2(p.x, p.y / tilt);
+  float ring = length(orbit);
+  vec3 light = normalize(vec3(rotate(-angle) * vec2(-.73, .63), .32));
   float shade = sky;
   if (r < 1.) {
     vec3 n = vec3(p, sqrt(1. - r*r));
-    float latitude = n.y * sqrt(1. - tilt*tilt) + tilt * n.z;
-    float bands = clouds(vec3(n.x, latitude, n.z));
+    vec3 surface = vec3(n.x, axis * n.y + tilt * n.z, axis * n.z - tilt * n.y);
+    surface.xz = rotate(spin) * surface.xz;
+    float latitude = surface.y;
+    float bands = clouds(surface);
     float diffuse = smoothstep(-.25, 1., dot(n, light));
     float rim = pow(1. - n.z, 3.);
     float shadow = smoothstep(-.36, -.23, latitude) * (1. - smoothstep(-.09, -.065, latitude));
-    shade = .055 + diffuse * (1.1 + bands) + rim * .68 + bands * .15;
+    shade = .065 + diffuse * 1.05 + rim * .68 + bands * (.22 + .85 * diffuse);
     shade *= (1. - .78 * shadow);
     shade += .13 * uHover + .28 * uPulse;
   }
   if (ring > 1.18 && ring < 2.06 && (r >= 1. || p.y < 0.)) {
     float radius = ring - .05 * uPulse;
-    float dust = hash(floor(p * 130.));
-    float grain = noise(vec2(radius * 95., .06 * uTime));
+    vec2 material = rotate(-.64 * spin) * orbit;
+    float dust = noise(material * 48.);
+    float grain = noise(vec2(radius * 95., .4)) + .24 * (noise(material * 8.) - .5);
     float density = .14 + .62 * grain + .36 * dust;
     if (radius < 1.35) density *= .38;
     if (radius > 1.66) density *= .6;
     if (abs(radius - 1.45) < .065 || abs(radius - 1.84) < .018) density += .54;
     if (abs(radius - 1.62) < .034 || abs(radius - 1.75) < .016) density = 0.;
-    if (radius > 1.88) density = dust > .89 ? .54 : 0.;
-    vec3 point = vec3(p, -p.y * sqrt(1. - tilt*tilt) / tilt);
+    if (radius > 1.88) density = smoothstep(.72, .93, dust) * .65;
+    vec3 point = vec3(p, -orbit.y * axis);
     float penumbra = length(cross(point, light));
     if (dot(point, light) < 0.) density *= .18 + .82 * smoothstep(.8, 1.1, penumbra);
     shade = mix(shade, density * (1. + .35 * uHover), smoothstep(0., .12, density));

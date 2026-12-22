@@ -36,7 +36,10 @@ export const infiniteMarquee: Action<HTMLElement, MarqueeOptions> = (
 
   function measure() {
     const second = track!.children[options.count] as HTMLElement | undefined;
-    period = second ? second.offsetLeft : track!.scrollWidth / 2;
+    const first = track!.firstElementChild as HTMLElement;
+    period = second
+      ? second.offsetLeft - first.offsetLeft
+      : track!.scrollWidth / 2;
   }
 
   function setActive(index: number) {

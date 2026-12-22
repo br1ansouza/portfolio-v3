@@ -20,8 +20,8 @@ export const profile: Profile = {
       pt: 'Trabalho principalmente com React e TypeScript na construção e evolução de aplicações web escaláveis. No dia a dia, atuo em um ecossistema frontend modular, com múltiplos módulos integrados por Module Federation e consumo de APIs REST sobre uma arquitetura de microsserviços.',
     },
     {
-      en: 'I also build mobile applications with React Native and APIs with Node.js, TypeORM and PostgreSQL. In personal projects I work across the whole product and explore new tools — currently Svelte — to solve problems such as background geolocation, offline maps and experiences that extend beyond the browser.',
-      pt: 'Também desenvolvo aplicações mobile com React Native e APIs com Node.js, TypeORM e PostgreSQL. Nos projetos autorais, exploro o produto de ponta a ponta e experimento novas ferramentas — atualmente Svelte — para resolver problemas como geolocalização em segundo plano, mapas offline e experiências que vão além do navegador.',
+      en: 'I also build mobile applications with React Native and APIs with Node.js, TypeORM and PostgreSQL. In personal projects I work across the whole product and explore new tools, including Svelte, to solve problems such as background geolocation, offline maps and experiences that extend beyond the browser.',
+      pt: 'Também desenvolvo aplicações mobile com React Native e APIs com Node.js, TypeORM e PostgreSQL. Nos projetos autorais, exploro o produto de ponta a ponta e experimento novas ferramentas, como o Svelte, para resolver problemas como geolocalização em segundo plano, mapas offline e experiências que vão além do navegador.',
     },
     {
       en: 'I hold a degree in Systems Analysis and Development from Unisul and am currently pursuing the Master DevOps: Engineering & Tech Agile postgraduate program. I continue expanding that foundation with Docker, AWS, Linux and CI/CD pipelines.',

@@ -14,11 +14,11 @@ export default defineConfig({
   html: {
     template: './index.html',
     favicon: './public/favicon.png',
-    title: 'Brian Souza — Portfolio',
+    title: 'Brian Souza | Portfolio',
     meta: {
       description:
         'Front-end and mobile developer in Florianópolis. Single page portfolio with pixel art styling and a WebGL topographic field.',
-      'og:title': 'Brian Souza — Portfolio',
+      'og:title': 'Brian Souza | Portfolio',
       'og:description':
         'Front-end and mobile developer in Florianópolis. Single page portfolio with pixel art styling and a WebGL topographic field.',
       'og:type': 'website',
