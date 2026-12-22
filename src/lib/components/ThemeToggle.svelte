@@ -9,7 +9,7 @@
 <button
   class="corner-button"
   type="button"
-  onclick={() => runThemeToggle()}
+  onclick={(event) => runThemeToggle(event.currentTarget)}
   aria-label={theme.current === 'pixel' ? t(ui.themeToLight) : t(ui.themeToDark)}
   aria-pressed={theme.current === 'pixel-light'}
 >

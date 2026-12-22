@@ -147,3 +147,14 @@ img {
     opacity: 0.42;
   }
 }
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  mask-image: var(--theme-mask, none);
+  mask-repeat: no-repeat;
+}
