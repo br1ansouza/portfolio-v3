@@ -3,7 +3,7 @@
   import { ui } from '../data/ui';
   import { letterPush } from '../actions/letterPush';
   import { runThemeToggle } from '../actions/themeTransition';
-  import { HIDDEN, sphereHit } from '../actions/heroSphere';
+  import { HIDDEN } from '../actions/heroSphere';
   import type { SphereRect } from '../actions/heroSphere';
   import { onMount } from 'svelte';
   import DitherField from './DitherField.svelte';
@@ -19,12 +19,11 @@
 
   let field: ReturnType<typeof DitherField> | undefined = $state();
   let sphere: SphereRect = $state(HIDDEN);
+  let offset = $state('0px 0px');
   let hovered = $state(false);
 
-  const hit = $derived(sphereHit(sphere));
-
-  function handleSphereClick() {
-    runThemeToggle(() => field?.pulse());
+  function handleSphereClick(event: MouseEvent & { currentTarget: HTMLButtonElement }) {
+    runThemeToggle(event.currentTarget, () => field?.pulse());
   }
 
   function handleSphereFocus(event: FocusEvent & { currentTarget: HTMLButtonElement }) {
@@ -48,6 +47,7 @@
     {scroll}
     {hovered}
     theme={theme.current}
+    onPull={(x, y) => (offset = `${x}px ${y}px`)}
     onSphere={(rect) => {
       sphere = rect;
       onSphereAvailable?.(rect.size > 0);
@@ -57,10 +57,12 @@
   {#if sphere.size > 0}
     <button
       class="sphere"
+      style:translate={offset}
+      class:sphere--active={hovered}
       type="button"
-      style="left:{hit.x}px;top:{hit.y}px;width:{hit.size}px;height:{hit.size}px"
+      style="left:{sphere.x}px;top:{sphere.y}px;width:{sphere.size}px;height:{sphere.size}px"
       onclick={handleSphereClick}
-      onpointerenter={() => (hovered = true)}
+      onpointerenter={(event) => (hovered = event.pointerType !== 'touch')}
       onpointerleave={() => (hovered = false)}
       onfocus={handleSphereFocus}
       onblur={() => (hovered = false)}
@@ -69,8 +71,9 @@
     ></button>
     <span
       class="sphere-caption"
+      style:translate={offset}
       class:sphere-caption--active={hovered}
-      style="left:{sphere.x + sphere.size / 2}px;top:{sphere.y + sphere.size + 10}px"
+      style="left:{sphere.x + sphere.size / 2}px;top:{sphere.y + sphere.size + 14}px"
       aria-hidden="true"
     >THEME / CLICK</span>
   {/if}
@@ -96,35 +99,45 @@
   >
     <span class="blink">▼</span>
   </div>
-
-  <div class="hero-system" aria-hidden="true">
-    <span>WEBGL2 / GLSL / BAYER 4×4</span>
-    <span>00 / 04</span>
-  </div>
 </section>
 
 <style>
   .sphere {
     position: absolute;
-    z-index: 1;
+    z-index: 2;
     padding: 0;
     border: 0;
     background: transparent;
     cursor: crosshair;
   }
 
+  .sphere:focus-visible {
+    outline: none;
+  }
+
   .sphere::after {
     content: '';
     position: absolute;
     inset: -8px;
-    border: 1px solid var(--color-primary-500);
+    --mark: linear-gradient(currentColor, currentColor);
+    color: var(--color-primary-500);
+    background:
+      var(--mark) left top, var(--mark) left top,
+      var(--mark) right top, var(--mark) right top,
+      var(--mark) left bottom, var(--mark) left bottom,
+      var(--mark) right bottom, var(--mark) right bottom;
+    background-size: 12px 2px, 2px 12px;
+    background-repeat: no-repeat;
+    pointer-events: none;
+    transform: scale(1.1);
     opacity: 0;
-    transition: opacity 150ms steps(3, jump-none);
+    transition: opacity 180ms, transform 350ms cubic-bezier(.22, 1, .36, 1);
   }
 
-  .sphere:hover::after,
+  .sphere--active::after,
   .sphere:focus-visible::after {
-    opacity: 0.65;
+    opacity: 0.85;
+    transform: scale(1);
   }
 
   .sphere-caption {
@@ -136,28 +149,13 @@
     font-size: 8px;
     letter-spacing: 0.12em;
     white-space: nowrap;
-    color: var(--color-surface-600);
+    color: var(--color-surface-400);
     pointer-events: none;
     transition: color 150ms steps(3, jump-none);
   }
 
   .sphere-caption--active {
     color: var(--color-primary-500);
-  }
-
-  .hero-system {
-    position: absolute;
-    right: max(1.5rem, calc(50vw - 32rem));
-    bottom: 2rem;
-    left: max(1.5rem, calc(50vw - 32rem));
-    z-index: 1;
-    display: flex;
-    justify-content: space-between;
-    font-family: var(--font-display);
-    text-shadow: var(--display-emboss);
-    font-size: 8px;
-    letter-spacing: 0.14em;
-    color: var(--color-surface-600);
   }
 
   .blink {
@@ -172,12 +170,6 @@
     51%,
     100% {
       opacity: 0.15;
-    }
-  }
-
-  @media (max-width: 639px) {
-    .hero-system {
-      display: none;
     }
   }
 </style>
