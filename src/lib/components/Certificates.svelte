@@ -82,7 +82,7 @@
 
   .viewport {
     overflow: hidden;
-    padding: 2rem max(1.5rem, calc(50vw - 32rem));
+    padding: 2rem var(--edge);
     border-top: 1px solid var(--color-surface-800);
     border-bottom: 1px solid var(--color-surface-800);
     background: color-mix(in srgb, var(--color-surface-900) 42%, transparent);
@@ -206,6 +206,17 @@
     }
     50% {
       transform: translateX(3px);
+    }
+  }
+
+  @media (min-width: 1200px) {
+    .certificates-heading {
+      max-width: none;
+      padding-inline: var(--edge);
+    }
+
+    .certificates-heading :global(.section-heading) {
+      margin-inline: 0;
     }
   }
 

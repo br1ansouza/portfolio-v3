@@ -18,6 +18,10 @@ export const ui: Record<string, Localized> = {
   certificatesHint: { en: 'Scroll sideways', pt: 'Role na horizontal' },
   contactTitle: { en: 'CONTACT', pt: 'CONTATO' },
   contactMeta: { en: '03 OPEN CHANNELS', pt: '03 CANAIS ABERTOS' },
+  pinDome: {
+    en: 'Keep the observatory dome open',
+    pt: 'Manter a cúpula do observatório aberta',
+  },
   contactLead: {
     en: 'Three places where I actually reply.',
     pt: 'Três lugares onde eu realmente respondo.',

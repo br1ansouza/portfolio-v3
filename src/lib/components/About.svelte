@@ -3,10 +3,12 @@
   import { techCategories } from '../data/skills';
   import { ui } from '../data/ui';
   import { t } from '../stores/language.svelte';
+  import SectionSky from './SectionSky.svelte';
   import SectionHeading from './SectionHeading.svelte';
 </script>
 
 <section id="sobre" class="section-frame" data-section="01">
+  <SectionSky scene="orbit" />
   <div class="about-shell">
     <SectionHeading index="01" title={t(ui.aboutTitle)} meta={t(ui.aboutMeta)} />
 
@@ -180,6 +182,21 @@
     margin-top: 0.3rem;
     font-size: 0.875rem;
     color: var(--color-surface-500);
+  }
+
+  @media (min-width: 1200px) {
+    #sobre {
+      --about-width: min(69rem, 73vw);
+    }
+
+    .about-shell {
+      max-width: none;
+      padding-inline: var(--edge);
+    }
+
+    .about-grid {
+      width: var(--about-width);
+    }
   }
 
   @media (max-width: 767px) {

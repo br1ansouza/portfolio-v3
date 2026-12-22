@@ -3,10 +3,12 @@
   import { ui } from '../data/ui';
   import { t } from '../stores/language.svelte';
   import Icon from './Icon.svelte';
+  import SectionSky from './SectionSky.svelte';
   import SectionHeading from './SectionHeading.svelte';
 </script>
 
 <section id="contato" class="section-frame contact-section" data-section="04">
+  <SectionSky scene="surface" />
   <div class="contact-shell">
     <SectionHeading index="04" title={t(ui.contactTitle)} meta={t(ui.contactMeta)} />
 

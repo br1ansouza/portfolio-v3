@@ -1,5 +1,6 @@
 <script lang="ts">
   import { onMount, onDestroy } from 'svelte';
+  import { animateFavicon } from './lib/actions/planetFavicon';
   import { startSmoothScroll, stopSmoothScroll } from './lib/actions/smoothScroll';
   import type { VelocityListener } from './lib/actions/smoothScroll';
   import Scanlines from './lib/components/Scanlines.svelte';
@@ -16,6 +17,8 @@
 
   theme.init();
   language.init();
+
+  $effect(() => animateFavicon(theme.current));
 
   let scrollIntensity: number = $state(0);
   let scrollProgress: number = $state(0);
